@@ -47,8 +47,8 @@ const LandingPage = () => {
               <span className="font-semibold">Facebook</span>
             </div>
             <div className="flex flex-col items-center" data-testid="platform-twitter">
-              <SiTwitter className="text-6xl text-blue-400 mb-2" />
-              <span className="font-semibold">Twitter</span>
+              <div className="text-6xl text-blue-400 mb-2 font-bold">𝕏</div>
+              <span className="font-semibold">X (Twitter)</span>
             </div>
             <div className="flex flex-col items-center" data-testid="platform-snapchat">
               <SiSnapchat className="text-6xl text-yellow-400 mb-2" />
