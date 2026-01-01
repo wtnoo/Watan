@@ -1,0 +1,324 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import { useAuth } from '../contexts/AuthContext';
+import { useLanguage } from '../contexts/LanguageContext';
+import { FaUsers, FaDollarSign, FaShoppingCart, FaMoneyBillWave } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
+
+const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
+
+const Admin = () => {
+  const { user, token } = useAuth();
+  const { t } = useLanguage();
+  const navigate = useNavigate();
+  const [stats, setStats] = useState(null);
+  const [allOrders, setAllOrders] = useState([]);
+  const [users, setUsers] = useState([]);
+  const [activeTab, setActiveTab] = useState('stats');
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (user?.role !== 'admin') {
+      navigate('/dashboard');
+      return;
+    }
+    fetchAdminData();
+  }, [user]);
+
+  const fetchAdminData = async () => {
+    try {
+      const [statsRes, ordersRes, usersRes] = await Promise.all([
+        axios.get(`${API_URL}/admin/stats`, { headers: { Authorization: `Bearer ${token}` } }),
+        axios.get(`${API_URL}/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }),
+        axios.get(`${API_URL}/admin/users`, { headers: { Authorization: `Bearer ${token}` } })
+      ]);
+      setStats(statsRes.data);
+      setAllOrders(ordersRes.data.reverse());
+      setUsers(usersRes.data);
+    } catch (error) {
+      console.error('Failed to fetch admin data:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateOrderStatus = async (orderId, status) => {
+    try {
+      await axios.put(
+        `${API_URL}/admin/orders/${orderId}/status?status=${status}`,
+        {},
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      alert('Order status updated!');
+      fetchAdminData();
+    } catch (error) {
+      alert('Failed to update order status');
+    }
+  };
+
+  const updateTransactionStatus = async (transactionId, status) => {
+    try {
+      await axios.put(
+        `${API_URL}/admin/transactions/${transactionId}/status?status=${status}`,
+        {},
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      alert('Transaction status updated!');
+      fetchAdminData();
+    } catch (error) {
+      alert('Failed to update transaction status');
+    }
+  };
+
+  if (loading || !stats) {
+    return (
+      <div className="flex justify-center items-center h-screen" data-testid="loading-admin">
+        {t('loading')}
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-100 py-8" data-testid="admin-page">
+      <div className="container mx-auto px-4">
+        <h1 className="text-4xl font-bold mb-8" data-testid="admin-title">{t('adminPanel')}</h1>
+
+        {/* Stats Cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+          <div className="bg-white p-6 rounded-lg shadow-lg" data-testid="admin-total-users-card">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-gray-600 mb-1">{t('totalUsers')}</p>
+                <p className="text-3xl font-bold text-blue-600" data-testid="admin-total-users">{stats.total_users}</p>
+              </div>
+              <FaUsers className="text-4xl text-blue-600" />
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-lg" data-testid="admin-total-orders-card">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-gray-600 mb-1">{t('totalOrders')}</p>
+                <p className="text-3xl font-bold text-purple-600" data-testid="admin-total-orders">{stats.total_orders}</p>
+              </div>
+              <FaShoppingCart className="text-4xl text-purple-600" />
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-lg" data-testid="admin-total-revenue-card">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-gray-600 mb-1">{t('totalRevenue')}</p>
+                <p className="text-3xl font-bold text-green-600" data-testid="admin-total-revenue">${stats.total_revenue.toFixed(2)}</p>
+              </div>
+              <FaDollarSign className="text-4xl text-green-600" />
+            </div>
+          </div>
+
+          <div className="bg-white p-6 rounded-lg shadow-lg" data-testid="admin-pending-withdrawals-card">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-gray-600 mb-1">{t('pendingWithdrawals')}</p>
+                <p className="text-3xl font-bold text-orange-600" data-testid="admin-pending-withdrawals">{stats.pending_withdrawals.length}</p>
+              </div>
+              <FaMoneyBillWave className="text-4xl text-orange-600" />
+            </div>
+          </div>
+        </div>
+
+        {/* Tabs */}
+        <div className="bg-white rounded-lg shadow-lg mb-8">
+          <div className="flex border-b">
+            <button
+              onClick={() => setActiveTab('stats')}
+              className={`px-6 py-3 font-semibold ${activeTab === 'stats' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              data-testid="admin-tab-stats"
+            >
+              {t('statistics')}
+            </button>
+            <button
+              onClick={() => setActiveTab('orders')}
+              className={`px-6 py-3 font-semibold ${activeTab === 'orders' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              data-testid="admin-tab-orders"
+            >
+              {t('manageOrders')}
+            </button>
+            <button
+              onClick={() => setActiveTab('users')}
+              className={`px-6 py-3 font-semibold ${activeTab === 'users' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              data-testid="admin-tab-users"
+            >
+              {t('users')}
+            </button>
+            <button
+              onClick={() => setActiveTab('withdrawals')}
+              className={`px-6 py-3 font-semibold ${activeTab === 'withdrawals' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              data-testid="admin-tab-withdrawals"
+            >
+              Withdrawals
+            </button>
+          </div>
+
+          <div className="p-6">
+            {activeTab === 'stats' && (
+              <div data-testid="admin-stats-content">
+                <h2 className="text-2xl font-bold mb-4">Platform Statistics</h2>
+                <div className="space-y-4">
+                  <div className="flex justify-between p-4 bg-gray-50 rounded">
+                    <span>Total Users:</span>
+                    <span className="font-bold">{stats.total_users}</span>
+                  </div>
+                  <div className="flex justify-between p-4 bg-gray-50 rounded">
+                    <span>Total Orders:</span>
+                    <span className="font-bold">{stats.total_orders}</span>
+                  </div>
+                  <div className="flex justify-between p-4 bg-gray-50 rounded">
+                    <span>Total Revenue:</span>
+                    <span className="font-bold text-green-600">${stats.total_revenue.toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'orders' && (
+              <div data-testid="admin-orders-content">
+                <h2 className="text-2xl font-bold mb-4">All Orders</h2>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-100">
+                      <tr>
+                        <th className="px-4 py-2 text-left">Order ID</th>
+                        <th className="px-4 py-2 text-left">User</th>
+                        <th className="px-4 py-2 text-left">Service</th>
+                        <th className="px-4 py-2 text-left">Quantity</th>
+                        <th className="px-4 py-2 text-left">Price</th>
+                        <th className="px-4 py-2 text-left">Status</th>
+                        <th className="px-4 py-2 text-left">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {allOrders.slice(0, 50).map(order => (
+                        <tr key={order.id} className="border-b" data-testid={`admin-order-${order.id}`}>
+                          <td className="px-4 py-2 text-sm">{order.id.substring(0, 8)}...</td>
+                          <td className="px-4 py-2 text-sm">{order.user_id.substring(0, 8)}...</td>
+                          <td className="px-4 py-2 text-sm">{order.service_id.substring(0, 8)}...</td>
+                          <td className="px-4 py-2">{order.quantity}</td>
+                          <td className="px-4 py-2">${order.total_price.toFixed(2)}</td>
+                          <td className="px-4 py-2">
+                            <span className={`px-2 py-1 rounded text-xs ${
+                              order.status === 'completed' ? 'bg-green-100 text-green-800' :
+                              order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
+                              order.status === 'processing' ? 'bg-blue-100 text-blue-800' :
+                              'bg-red-100 text-red-800'
+                            }`}>
+                              {order.status}
+                            </span>
+                          </td>
+                          <td className="px-4 py-2">
+                            {order.status !== 'completed' && order.status !== 'cancelled' && (
+                              <select
+                                onChange={(e) => updateOrderStatus(order.id, e.target.value)}
+                                className="text-sm border rounded px-2 py-1"
+                                defaultValue=""
+                                data-testid={`admin-order-status-${order.id}`}
+                              >
+                                <option value="" disabled>Change Status</option>
+                                <option value="processing">Processing</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                              </select>
+                            )}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'users' && (
+              <div data-testid="admin-users-content">
+                <h2 className="text-2xl font-bold mb-4">All Users</h2>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-100">
+                      <tr>
+                        <th className="px-4 py-2 text-left">Name</th>
+                        <th className="px-4 py-2 text-left">Email</th>
+                        <th className="px-4 py-2 text-left">Balance</th>
+                        <th className="px-4 py-2 text-left">Referral Code</th>
+                        <th className="px-4 py-2 text-left">Role</th>
+                        <th className="px-4 py-2 text-left">Joined</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map(u => (
+                        <tr key={u.id} className="border-b" data-testid={`admin-user-${u.id}`}>
+                          <td className="px-4 py-2">{u.name}</td>
+                          <td className="px-4 py-2">{u.email}</td>
+                          <td className="px-4 py-2 font-semibold">${u.balance.toFixed(2)}</td>
+                          <td className="px-4 py-2 font-mono text-sm">{u.referral_code}</td>
+                          <td className="px-4 py-2">
+                            <span className={`px-2 py-1 rounded text-xs ${
+                              u.role === 'admin' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'
+                            }`}>
+                              {u.role}
+                            </span>
+                          </td>
+                          <td className="px-4 py-2 text-sm">{new Date(u.created_at).toLocaleDateString()}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {activeTab === 'withdrawals' && (
+              <div data-testid="admin-withdrawals-content">
+                <h2 className="text-2xl font-bold mb-4">Pending Withdrawals</h2>
+                {stats.pending_withdrawals.length === 0 ? (
+                  <p className="text-gray-600">No pending withdrawals.</p>
+                ) : (
+                  <div className="space-y-4">
+                    {stats.pending_withdrawals.map(withdrawal => (
+                      <div key={withdrawal.id} className="bg-gray-50 p-4 rounded" data-testid={`admin-withdrawal-${withdrawal.id}`}>
+                        <div className="flex justify-between items-center">
+                          <div>
+                            <p><span className="font-semibold">User:</span> {withdrawal.user_id.substring(0, 8)}...</p>
+                            <p><span className="font-semibold">Amount:</span> ${Math.abs(withdrawal.amount).toFixed(2)}</p>
+                            <p><span className="font-semibold">Wallet:</span> {withdrawal.wallet_address}</p>
+                            <p className="text-sm text-gray-600">{new Date(withdrawal.created_at).toLocaleString()}</p>
+                          </div>
+                          <div>
+                            <button
+                              onClick={() => updateTransactionStatus(withdrawal.id, 'completed')}
+                              className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 mr-2"
+                              data-testid={`admin-approve-withdrawal-${withdrawal.id}`}
+                            >
+                              Approve
+                            </button>
+                            <button
+                              onClick={() => updateTransactionStatus(withdrawal.id, 'failed')}
+                              className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
+                              data-testid={`admin-reject-withdrawal-${withdrawal.id}`}
+                            >
+                              Reject
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Admin;
