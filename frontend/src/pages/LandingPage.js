@@ -2,7 +2,7 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { FaRocket, FaStar, FaShieldAlt, FaHeadset } from 'react-icons/fa';
-import { SiTiktok, SiInstagram, SiYoutube, SiFacebook, SiTwitter, SiSnapchat } from 'react-icons/si';
+import { SiTiktok, SiInstagram, SiYoutube, SiFacebook, SiSnapchat } from 'react-icons/si';
 
 const LandingPage = () => {
   const navigate = useNavigate();
