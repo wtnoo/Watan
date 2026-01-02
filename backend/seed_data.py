@@ -50,7 +50,16 @@ async def seed_database():
         ("live_views", "Live Views", "مشاهدات لايف"),
         ("live_clicks", "Live Clicks", "نقرات لايف"),
         ("comments", "Comments", "تعليقات"),
-        ("shares", "Shares", "مشاركات")
+        ("shares", "Shares", "مشاركات"),
+        ("saves", "Saves", "حفظ"),
+        ("subscribers", "Subscribers", "مشتركين"),
+        ("retweets", "Retweets", "إعادة تغريد"),
+        ("story_views", "Story Views", "مشاهدات ستوري"),
+        ("post_reach", "Post Reach", "وصول المنشور"),
+        ("profile_visits", "Profile Visits", "زيارات الملف الشخصي"),
+        ("custom_comments", "Custom Comments", "تعليقات مخصصة"),
+        ("poll_votes", "Poll Votes", "أصوات استطلاع"),
+        ("reactions", "Reactions", "تفاعلات")
     ]
     
     services_count = await db.services.count_documents({})
