@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { FaUsers, FaDollarSign, FaShoppingCart, FaMoneyBillWave } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
+import ManageServices from './ManageServices';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
