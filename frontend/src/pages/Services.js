@@ -3,7 +3,7 @@ import axios from 'axios';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useNavigate } from 'react-router-dom';
-import { SiTiktok, SiInstagram, SiYoutube, SiFacebook, SiTwitter, SiSnapchat } from 'react-icons/si';
+import { SiTiktok, SiInstagram, SiYoutube, SiFacebook, SiSnapchat } from 'react-icons/si';
 
 const API_URL = process.env.REACT_APP_BACKEND_URL + '/api';
 
@@ -12,7 +12,7 @@ const platformIcons = {
   instagram: SiInstagram,
   youtube: SiYoutube,
   facebook: SiFacebook,
-  twitter: SiTwitter,
+  twitter: SiFacebook, // Using Facebook icon as fallback for Twitter
   snapchat: SiSnapchat
 };
 
