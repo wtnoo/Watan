@@ -138,6 +138,13 @@ const Admin = () => {
               {t('statistics')}
             </button>
             <button
+              onClick={() => setActiveTab('services')}
+              className={`px-6 py-3 font-semibold ${activeTab === 'services' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              data-testid="admin-tab-services"
+            >
+              {t('manageServices')}
+            </button>
+            <button
               onClick={() => setActiveTab('orders')}
               className={`px-6 py-3 font-semibold ${activeTab === 'orders' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-orders"
