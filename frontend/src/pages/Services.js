@@ -118,7 +118,7 @@ const Services = () => {
   };
 
   const platforms = ['all', 'tiktok', 'instagram', 'youtube', 'facebook', 'twitter', 'snapchat'];
-  const serviceTypes = ['all', 'followers', 'likes', 'video_views', 'live_views', 'live_clicks', 'comments', 'shares'];
+  const serviceTypes = ['all', 'followers', 'likes', 'video_views', 'live_views', 'live_clicks', 'comments', 'shares', 'saves', 'subscribers', 'retweets', 'story_views', 'post_reach', 'profile_visits', 'custom_comments', 'poll_votes', 'reactions'];
 
   if (loading) {
     return (
