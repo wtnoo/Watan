@@ -14,6 +14,7 @@ const translations = {
     login: 'Login',
     register: 'Register',
     logout: 'Logout',
+    platformName: 'Mashhour Media',
     
     // Landing Page
     heroTitle: 'Boost Your Social Media Presence',
