@@ -194,18 +194,18 @@ const Admin = () => {
           <div className="p-6">
             {activeTab === 'stats' && (
               <div data-testid="admin-stats-content">
-                <h2 className="text-2xl font-bold mb-4">Platform Statistics</h2>
+                <h2 className="text-2xl font-bold mb-4">{t('platformStatistics')}</h2>
                 <div className="space-y-4">
                   <div className="flex justify-between p-4 bg-gray-50 rounded">
-                    <span>Total Users:</span>
+                    <span>{t('totalUsers')}:</span>
                     <span className="font-bold">{stats.total_users}</span>
                   </div>
                   <div className="flex justify-between p-4 bg-gray-50 rounded">
-                    <span>Total Orders:</span>
+                    <span>{t('totalOrders')}:</span>
                     <span className="font-bold">{stats.total_orders}</span>
                   </div>
                   <div className="flex justify-between p-4 bg-gray-50 rounded">
-                    <span>Total Revenue:</span>
+                    <span>{t('totalRevenue')}:</span>
                     <span className="font-bold text-green-600">${stats.total_revenue.toFixed(2)}</span>
                   </div>
                 </div>
@@ -214,28 +214,28 @@ const Admin = () => {
 
             {activeTab === 'services' && (
               <div data-testid="admin-services-content">
-                <h2 className="text-2xl font-bold mb-4">Manage Services</h2>
+                <h2 className="text-2xl font-bold mb-4">{t('manageServices')}</h2>
                 <div className="bg-white rounded shadow p-6">
                   <p className="text-gray-600 mb-4">
-                    Click the button below to manage all services (add, edit, delete).
+                    {t('clickButtonToManage')}
                   </p>
                   <button
                     onClick={() => navigate('/admin/services')}
                     className="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 transition"
                   >
-                    Go to Service Management
+                    {t('goToServiceManagement')}
                   </button>
                   <div className="mt-6 bg-blue-50 border border-blue-200 rounded p-4">
                     <p className="text-sm">
-                      <strong>Current services:</strong> 96 services across 6 platforms
+                      <strong>{t('currentServices')}:</strong> 96 {t('servicesAcrossPlatforms')}
                     </p>
                     <ul className="text-sm mt-2 space-y-1">
-                      <li>• TikTok (16 services)</li>
-                      <li>• Instagram (16 services)</li>
-                      <li>• YouTube (16 services)</li>
-                      <li>• Facebook (16 services)</li>
-                      <li>• Twitter (16 services)</li>
-                      <li>• Snapchat (16 services)</li>
+                      <li>• TikTok (16 {t('services')})</li>
+                      <li>• Instagram (16 {t('services')})</li>
+                      <li>• YouTube (16 {t('services')})</li>
+                      <li>• Facebook (16 {t('services')})</li>
+                      <li>• Twitter (16 {t('services')})</li>
+                      <li>• Snapchat (16 {t('services')})</li>
                     </ul>
                   </div>
                 </div>
