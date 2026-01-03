@@ -12,6 +12,7 @@ import Services from "./pages/Services";
 import Orders from "./pages/Orders";
 import Referral from "./pages/Referral";
 import Admin from "./pages/Admin";
+import ManageServices from "./pages/ManageServices";
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
