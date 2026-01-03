@@ -351,18 +351,18 @@ const Admin = () => {
 
             {activeTab === 'withdrawals' && (
               <div data-testid="admin-withdrawals-content">
-                <h2 className="text-2xl font-bold mb-4">Pending Withdrawals</h2>
+                <h2 className="text-2xl font-bold mb-4">{t('pendingWithdrawals')}</h2>
                 {stats.pending_withdrawals.length === 0 ? (
-                  <p className="text-gray-600">No pending withdrawals.</p>
+                  <p className="text-gray-600">{t('noPendingWithdrawals')}</p>
                 ) : (
                   <div className="space-y-4">
                     {stats.pending_withdrawals.map(withdrawal => (
                       <div key={withdrawal.id} className="bg-gray-50 p-4 rounded" data-testid={`admin-withdrawal-${withdrawal.id}`}>
                         <div className="flex justify-between items-center">
                           <div>
-                            <p><span className="font-semibold">User:</span> {withdrawal.user_id.substring(0, 8)}...</p>
-                            <p><span className="font-semibold">Amount:</span> ${Math.abs(withdrawal.amount).toFixed(2)}</p>
-                            <p><span className="font-semibold">Wallet:</span> {withdrawal.wallet_address}</p>
+                            <p><span className="font-semibold">{t('user')}:</span> {withdrawal.user_id.substring(0, 8)}...</p>
+                            <p><span className="font-semibold">{t('amount')}:</span> ${Math.abs(withdrawal.amount).toFixed(2)}</p>
+                            <p><span className="font-semibold">{t('walletAddress')}:</span> {withdrawal.wallet_address}</p>
                             <p className="text-sm text-gray-600">{new Date(withdrawal.created_at).toLocaleString()}</p>
                           </div>
                           <div>
@@ -371,14 +371,14 @@ const Admin = () => {
                               className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 mr-2"
                               data-testid={`admin-approve-withdrawal-${withdrawal.id}`}
                             >
-                              Approve
+                              {t('approve')}
                             </button>
                             <button
                               onClick={() => updateTransactionStatus(withdrawal.id, 'failed')}
                               className="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700"
                               data-testid={`admin-reject-withdrawal-${withdrawal.id}`}
                             >
-                              Reject
+                              {t('reject')}
                             </button>
                           </div>
                         </div>
