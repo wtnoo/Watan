@@ -18,8 +18,11 @@ const Dashboard = () => {
   });
   const [referralStats, setReferralStats] = useState(null);
   const [showDepositModal, setShowDepositModal] = useState(false);
+  const [showWithdrawModal, setShowWithdrawModal] = useState(false);
   const [depositAmount, setDepositAmount] = useState('');
   const [depositMethod, setDepositMethod] = useState('stripe');
+  const [withdrawAmount, setWithdrawAmount] = useState('');
+  const [withdrawWallet, setWithdrawWallet] = useState('');
 
   useEffect(() => {
     fetchStats();
