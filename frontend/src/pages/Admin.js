@@ -20,6 +20,7 @@ const Admin = () => {
   const [showWithdrawModal, setShowWithdrawModal] = useState(false);
   const [withdrawAmount, setWithdrawAmount] = useState('');
   const [withdrawWallet, setWithdrawWallet] = useState('');
+  const [withdrawNetwork, setWithdrawNetwork] = useState('TRC20');
   const [adminWithdrawals, setAdminWithdrawals] = useState([]);
 
   useEffect(() => {
