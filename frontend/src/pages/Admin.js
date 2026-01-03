@@ -470,17 +470,21 @@ const Admin = () => {
               const confirmed = window.confirm(
                 `✅ تأكيد السحب الفوري\n\n` +
                 `المبلغ: $${amount.toFixed(2)} USDT\n` +
+                `الشبكة: ${withdrawNetwork}\n` +
                 `المحفظة: ${withdrawWallet.substring(0, 10)}...${withdrawWallet.substring(withdrawWallet.length - 10)}\n\n` +
                 `سيتم التحويل خلال دقائق. هل تريد المتابعة؟`
               );
               
               if (confirmed) {
                 alert('🎉 تم تسجيل طلب السحب الفوري بنجاح!\n\n' +
-                      '⚡ سيصل المبلغ إلى محفظتك خلال 5-10 دقائق.\n' +
+                      `⚡ المبلغ: $${amount.toFixed(2)} USDT\n` +
+                      `🔗 الشبكة: ${withdrawNetwork}\n` +
+                      `⏱️ سيصل خلال 5-10 دقائق.\n` +
                       '📧 ستصلك رسالة تأكيد عند اكتمال التحويل.');
                 setShowWithdrawModal(false);
                 setWithdrawAmount('');
                 setWithdrawWallet('');
+                setWithdrawNetwork('TRC20');
               }
             }}>
               <div className="mb-5">
