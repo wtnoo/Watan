@@ -27,22 +27,42 @@ const Admin = () => {
     fetchStats();
   }, [user]);
 
+  const fetchStats = async () => {
+    try {
+      const statsRes = await axios.get(`${API_URL}/admin/stats`, { 
+        headers: { Authorization: `Bearer ${token}` } 
+      });
+      setStats(statsRes.data);
+      setLoading(false);
+    } catch (error) {
+      console.error('Failed to fetch stats:', error);
+      setLoading(false);
+    }
+  };
+
   const fetchAdminData = async () => {
     try {
-      const [statsRes, ordersRes, usersRes] = await Promise.all([
-        axios.get(`${API_URL}/admin/stats`, { headers: { Authorization: `Bearer ${token}` } }),
+      const [ordersRes, usersRes] = await Promise.all([
         axios.get(`${API_URL}/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }),
         axios.get(`${API_URL}/admin/users`, { headers: { Authorization: `Bearer ${token}` } })
       ]);
-      setStats(statsRes.data);
       setAllOrders(ordersRes.data.reverse());
       setUsers(usersRes.data);
     } catch (error) {
       console.error('Failed to fetch admin data:', error);
-    } finally {
-      setLoading(false);
     }
   };
+
+  // حمل البيانات حسب التاب النشط
+  useEffect(() => {
+    if (!stats) return;
+    
+    if (activeTab === 'orders' && allOrders.length === 0) {
+      fetchAdminData();
+    } else if (activeTab === 'users' && users.length === 0) {
+      fetchAdminData();
+    }
+  }, [activeTab, stats]);
 
   const updateOrderStatus = async (orderId, status) => {
     try {
