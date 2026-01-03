@@ -202,6 +202,15 @@ const translations = {
     live_clicks: 'نقرات لايف',
     comments: 'تعليقات',
     shares: 'مشاركات',
+    saves: 'حفظ',
+    subscribers: 'مشتركين',
+    retweets: 'إعادة تغريد',
+    story_views: 'مشاهدات ستوري',
+    post_reach: 'وصول المنشور',
+    profile_visits: 'زيارات الملف الشخصي',
+    custom_comments: 'تعليقات مخصصة',
+    poll_votes: 'أصوات استطلاع',
+    reactions: 'تفاعلات',
     
     // Order
     createOrder: 'إنشاء طلب',
