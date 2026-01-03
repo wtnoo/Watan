@@ -73,6 +73,30 @@ const Dashboard = () => {
     }
   };
 
+  const handleWithdraw = async (e) => {
+    e.preventDefault();
+    
+    if (parseFloat(withdrawAmount) > user.balance) {
+      alert(t('insufficientBalance'));
+      return;
+    }
+    
+    try {
+      await axios.post(
+        `${API_URL}/payment/withdrawal`,
+        { amount: parseFloat(withdrawAmount), wallet_address: withdrawWallet },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      alert('Withdrawal request submitted successfully!');
+      setShowWithdrawModal(false);
+      setWithdrawAmount('');
+      setWithdrawWallet('');
+      fetchUser();
+    } catch (error) {
+      alert('Withdrawal failed: ' + (error.response?.data?.detail || 'Unknown error'));
+    }
+  };
+
   if (!user) return <div className="flex justify-center items-center h-screen" data-testid="loading-dashboard">{t('loading')}</div>;
 
   return (
