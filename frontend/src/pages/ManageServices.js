@@ -198,15 +198,15 @@ const ManageServices = () => {
         <table className="w-full">
           <thead className="bg-gray-100">
             <tr>
-              <th className="px-4 py-2 text-left">Platform</th>
-              <th className="px-4 py-2 text-left">Type</th>
-              <th className="px-4 py-2 text-left">Name (EN)</th>
-              <th className="px-4 py-2 text-left">Name (AR)</th>
-              <th className="px-4 py-2 text-left">Price/1K</th>
-              <th className="px-4 py-2 text-left">Min</th>
-              <th className="px-4 py-2 text-left">Max</th>
-              <th className="px-4 py-2 text-left">Status</th>
-              <th className="px-4 py-2 text-left">Actions</th>
+              <th className="px-4 py-2 text-left">{t('platform')}</th>
+              <th className="px-4 py-2 text-left">{t('serviceType')}</th>
+              <th className="px-4 py-2 text-left">{t('nameEn')}</th>
+              <th className="px-4 py-2 text-left">{t('nameAr')}</th>
+              <th className="px-4 py-2 text-left">{t('pricePerK')}</th>
+              <th className="px-4 py-2 text-left">{t('minOrder')}</th>
+              <th className="px-4 py-2 text-left">{t('maxOrder')}</th>
+              <th className="px-4 py-2 text-left">{t('status')}</th>
+              <th className="px-4 py-2 text-left">{t('actions')}</th>
             </tr>
           </thead>
           <tbody>
