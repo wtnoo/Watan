@@ -262,13 +262,13 @@ const ManageServices = () => {
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50" data-testid="service-modal">
           <div className="bg-white rounded-lg p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <h3 className="text-2xl font-bold mb-4" data-testid="modal-title">
-              {editingService ? 'Edit Service' : 'Add New Service'}
+              {editingService ? t('editService') : t('addService')}
             </h3>
             
             <form onSubmit={handleSubmit}>
               <div className="grid md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Platform</label>
+                  <label className="block text-sm font-semibold mb-1">{t('platform')}</label>
                   <select
                     value={formData.platform}
                     onChange={(e) => setFormData({...formData, platform: e.target.value})}
@@ -283,7 +283,7 @@ const ManageServices = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Service Type</label>
+                  <label className="block text-sm font-semibold mb-1">{t('serviceType')}</label>
                   <select
                     value={formData.service_type}
                     onChange={(e) => setFormData({...formData, service_type: e.target.value})}
@@ -298,7 +298,7 @@ const ManageServices = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Name (English)</label>
+                  <label className="block text-sm font-semibold mb-1">{t('nameEn')}</label>
                   <input
                     type="text"
                     value={formData.name_en}
@@ -310,7 +310,7 @@ const ManageServices = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Name (Arabic)</label>
+                  <label className="block text-sm font-semibold mb-1">{t('nameAr')}</label>
                   <input
                     type="text"
                     value={formData.name_ar}
@@ -322,7 +322,7 @@ const ManageServices = () => {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold mb-1">Description (English)</label>
+                  <label className="block text-sm font-semibold mb-1">{t('descriptionEn')}</label>
                   <textarea
                     value={formData.description_en}
                     onChange={(e) => setFormData({...formData, description_en: e.target.value})}
@@ -334,7 +334,7 @@ const ManageServices = () => {
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-sm font-semibold mb-1">Description (Arabic)</label>
+                  <label className="block text-sm font-semibold mb-1">{t('descriptionAr')}</label>
                   <textarea
                     value={formData.description_ar}
                     onChange={(e) => setFormData({...formData, description_ar: e.target.value})}
@@ -346,7 +346,7 @@ const ManageServices = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Price per 1000</label>
+                  <label className="block text-sm font-semibold mb-1">{t('pricePerThousand')}</label>
                   <input
                     type="number"
                     step="0.01"
@@ -359,7 +359,7 @@ const ManageServices = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Min Quantity</label>
+                  <label className="block text-sm font-semibold mb-1">{t('minQuantity')}</label>
                   <input
                     type="number"
                     value={formData.min_quantity}
@@ -371,7 +371,7 @@ const ManageServices = () => {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold mb-1">Max Quantity</label>
+                  <label className="block text-sm font-semibold mb-1">{t('maxQuantity')}</label>
                   <input
                     type="number"
                     value={formData.max_quantity}
@@ -391,7 +391,7 @@ const ManageServices = () => {
                       className="mr-2"
                       data-testid="modal-active-checkbox"
                     />
-                    <span className="text-sm font-semibold">Active</span>
+                    <span className="text-sm font-semibold">{t('active')}</span>
                   </label>
                 </div>
               </div>
@@ -402,7 +402,7 @@ const ManageServices = () => {
                   className="flex-1 bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
                   data-testid="modal-submit-btn"
                 >
-                  {editingService ? 'Update Service' : 'Create Service'}
+                  {editingService ? t('updateService') : t('createService')}
                 </button>
                 <button
                   type="button"
@@ -410,7 +410,7 @@ const ManageServices = () => {
                   className="flex-1 bg-gray-300 text-gray-700 py-2 rounded hover:bg-gray-400"
                   data-testid="modal-cancel-btn"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
               </div>
             </form>
