@@ -153,38 +153,38 @@ const Admin = () => {
 
         {/* Tabs */}
         <div className="bg-white rounded-lg shadow-lg mb-8">
-          <div className="flex border-b">
+          <div className="flex border-b overflow-x-auto">
             <button
               onClick={() => setActiveTab('stats')}
-              className={`px-6 py-3 font-semibold ${activeTab === 'stats' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'stats' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-stats"
             >
               {t('statistics')}
             </button>
             <button
-              onClick={() => setActiveTab('services')}
-              className={`px-6 py-3 font-semibold ${activeTab === 'services' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              onClick={() => { setActiveTab('services'); }}
+              className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'services' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-services"
             >
-              {t('manageServices')}
+              Services
             </button>
             <button
               onClick={() => setActiveTab('orders')}
-              className={`px-6 py-3 font-semibold ${activeTab === 'orders' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'orders' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-orders"
             >
-              {t('manageOrders')}
+              Orders
             </button>
             <button
               onClick={() => setActiveTab('users')}
-              className={`px-6 py-3 font-semibold ${activeTab === 'users' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'users' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-users"
             >
-              {t('users')}
+              Users
             </button>
             <button
               onClick={() => setActiveTab('withdrawals')}
-              className={`px-6 py-3 font-semibold ${activeTab === 'withdrawals' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'withdrawals' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-withdrawals"
             >
               Withdrawals
