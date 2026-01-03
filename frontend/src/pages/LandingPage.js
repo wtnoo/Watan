@@ -17,6 +17,22 @@ const LandingPage = () => {
     }
   }, [user, loading, navigate]);
 
+  // إذا كان المستخدم مسجل دخول، حوله للوحة الخدمات
+  useEffect(() => {
+    if (!loading && user) {
+      navigate('/services');
+    }
+  }, [user, loading, navigate]);
+
+  // عرض شاشة تحميل أثناء التحقق من حالة المستخدم
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center h-screen">
+        <div className="text-xl">Loading...</div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen" data-testid="landing-page">
       {/* Hero Section */}
