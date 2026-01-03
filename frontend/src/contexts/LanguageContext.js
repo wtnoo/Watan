@@ -68,6 +68,15 @@ const translations = {
     live_clicks: 'Live Clicks',
     comments: 'Comments',
     shares: 'Shares',
+    saves: 'Saves',
+    subscribers: 'Subscribers',
+    retweets: 'Retweets',
+    story_views: 'Story Views',
+    post_reach: 'Post Reach',
+    profile_visits: 'Profile Visits',
+    custom_comments: 'Custom Comments',
+    poll_votes: 'Poll Votes',
+    reactions: 'Reactions',
     
     // Order
     createOrder: 'Create Order',
