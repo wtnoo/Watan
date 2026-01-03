@@ -42,6 +42,7 @@ const Admin = () => {
   };
 
   const fetchAdminData = async () => {
+    setTabLoading(true);
     try {
       const [ordersRes, usersRes] = await Promise.all([
         axios.get(`${API_URL}/admin/orders`, { headers: { Authorization: `Bearer ${token}` } }),
@@ -51,6 +52,8 @@ const Admin = () => {
       setUsers(usersRes.data);
     } catch (error) {
       console.error('Failed to fetch admin data:', error);
+    } finally {
+      setTabLoading(false);
     }
   };
 
