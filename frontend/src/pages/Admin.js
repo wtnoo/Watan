@@ -189,6 +189,13 @@ const Admin = () => {
             >
               {t('withdrawals')}
             </button>
+            <button
+              onClick={() => setActiveTab('mywallet')}
+              className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'mywallet' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
+              data-testid="admin-tab-mywallet"
+            >
+              محفظتي
+            </button>
           </div>
 
           <div className="p-6">
