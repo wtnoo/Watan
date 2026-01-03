@@ -17,6 +17,7 @@ const Admin = () => {
   const [users, setUsers] = useState([]);
   const [activeTab, setActiveTab] = useState('stats');
   const [loading, setLoading] = useState(true);
+  const [tabLoading, setTabLoading] = useState(false);
 
   useEffect(() => {
     if (user?.role !== 'admin') {
