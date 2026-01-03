@@ -121,6 +121,13 @@ const Dashboard = () => {
             >
               {t('addFunds')}
             </button>
+            <button 
+              onClick={() => setShowWithdrawModal(true)}
+              className="mt-2 w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 transition"
+              data-testid="withdraw-funds-btn"
+            >
+              {t('withdraw')}
+            </button>
           </div>
 
           <div className="bg-white p-6 rounded-lg shadow-lg" data-testid="total-orders-card">
