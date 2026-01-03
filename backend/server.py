@@ -381,9 +381,13 @@ async def create_deposit(deposit_data: DepositRequest, current_user: User = Depe
 
 @api_router.post("/payment/withdrawal")
 async def create_withdrawal(withdrawal_data: WithdrawalRequest, current_user: User = Depends(get_current_user)):
-    # Check balance
-    if current_user.balance < withdrawal_data.amount:
-        raise HTTPException(status_code=400, detail="Insufficient balance")
+    # التحقق من رصيد الإحالة فقط
+    if current_user.referral_balance < withdrawal_data.amount:
+        raise HTTPException(status_code=400, detail="Insufficient referral balance")
+    
+    # الحد الأدنى للسحب
+    if withdrawal_data.amount < 5:
+        raise HTTPException(status_code=400, detail="Minimum withdrawal is $5")
     
     # Create transaction
     transaction = Transaction(
@@ -399,10 +403,10 @@ async def create_withdrawal(withdrawal_data: WithdrawalRequest, current_user: Us
     transaction_dict['wallet_address'] = withdrawal_data.wallet_address
     await db.transactions.insert_one(transaction_dict)
     
-    # Deduct balance
+    # خصم من رصيد الإحالة
     await db.users.update_one(
         {"id": current_user.id},
-        {"$inc": {"balance": -withdrawal_data.amount}}
+        {"$inc": {"referral_balance": -withdrawal_data.amount}}
     )
     
     return {
