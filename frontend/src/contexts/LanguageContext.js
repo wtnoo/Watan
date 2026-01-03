@@ -199,6 +199,7 @@ const translations = {
     login: 'تسجيل الدخول',
     register: 'إنشاء حساب',
     logout: 'تسجيل الخروج',
+    platformName: 'مشهور ميديا',
     
     // Landing Page
     heroTitle: 'عزز وجودك على وسائل التواصل الاجتماعي',
