@@ -352,6 +352,10 @@ async def update_order_status(order_id: str, status: str, current_user: User = D
 
 @api_router.post("/payment/deposit")
 async def create_deposit(deposit_data: DepositRequest, current_user: User = Depends(get_current_user)):
+    # التحقق من الحد الأدنى
+    if deposit_data.amount < 10:
+        raise HTTPException(status_code=400, detail="Minimum deposit is $10")
+    
     # Create transaction
     transaction = Transaction(
         user_id=current_user.id,
