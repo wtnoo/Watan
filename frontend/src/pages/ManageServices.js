@@ -106,14 +106,14 @@ const ManageServices = () => {
           data,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        alert('Service updated successfully!');
+        alert(t('serviceUpdated'));
       } else {
         await axios.post(
           `${API_URL}/services`,
           data,
           { headers: { Authorization: `Bearer ${token}` } }
         );
-        alert('Service created successfully!');
+        alert(t('serviceCreated'));
       }
       
       handleCloseModal();
