@@ -166,28 +166,28 @@ const Admin = () => {
               className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'services' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-services"
             >
-              Services
+              {t('manageServices')}
             </button>
             <button
               onClick={() => setActiveTab('orders')}
               className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'orders' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-orders"
             >
-              Orders
+              {t('manageOrders')}
             </button>
             <button
               onClick={() => setActiveTab('users')}
               className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'users' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-users"
             >
-              Users
+              {t('users')}
             </button>
             <button
               onClick={() => setActiveTab('withdrawals')}
               className={`px-6 py-3 font-semibold whitespace-nowrap ${activeTab === 'withdrawals' ? 'border-b-2 border-blue-600 text-blue-600' : 'text-gray-600'}`}
               data-testid="admin-tab-withdrawals"
             >
-              Withdrawals
+              {t('withdrawals')}
             </button>
           </div>
 
