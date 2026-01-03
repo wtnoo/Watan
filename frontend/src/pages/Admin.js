@@ -213,7 +213,20 @@ const Admin = () => {
             )}
 
             {activeTab === 'services' && (
-              <ManageServices />
+              <div data-testid="admin-services-content">
+                <h2 className="text-2xl font-bold mb-4">Manage Services</h2>
+                <p className="text-gray-600 mb-4">
+                  Go to <a href="/services" className="text-blue-600 hover:underline">/services</a> page to view all services.
+                </p>
+                <div className="bg-blue-50 border border-blue-200 rounded p-4">
+                  <p className="text-sm">
+                    <strong>Note:</strong> You can add/edit/delete services via the Backend API directly or create a dedicated service management page.
+                  </p>
+                  <p className="text-sm mt-2">
+                    Current services: <strong>96 services</strong> across 6 platforms (TikTok, Instagram, YouTube, Facebook, Twitter, Snapchat)
+                  </p>
+                </div>
+              </div>
             )}
 
             {activeTab === 'orders' && (
