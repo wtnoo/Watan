@@ -11,29 +11,39 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (token) {
-      fetchUser();
-    } else {
-      setLoading(false);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+    const initAuth = async () => {
+      const savedToken = localStorage.getItem('token');
+      if (savedToken) {
+        setToken(savedToken);
+        await fetchUserWithToken(savedToken);
+      } else {
+        setLoading(false);
+      }
+    };
+    initAuth();
+  }, []);
 
-  const fetchUser = async () => {
+  const fetchUserWithToken = async (authToken) => {
     try {
       const response = await axios.get(`${API_URL}/auth/me`, {
-        headers: { Authorization: `Bearer ${token}` }
+        headers: { Authorization: `Bearer ${authToken}` }
       });
       setUser(response.data);
       setLoading(false);
     } catch (error) {
       console.error('Failed to fetch user:', error);
-      // Only logout if token is actually invalid
       if (error.response?.status === 401) {
-        logout();
-      } else {
-        setLoading(false);
+        localStorage.removeItem('token');
+        setToken(null);
+        setUser(null);
       }
+      setLoading(false);
+    }
+  };
+
+  const fetchUser = async () => {
+    if (token) {
+      await fetchUserWithToken(token);
     }
   };
 
