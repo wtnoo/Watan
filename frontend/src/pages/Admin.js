@@ -489,6 +489,27 @@ const Admin = () => {
             }}>
               <div className="mb-5">
                 <label className="block text-gray-700 font-bold mb-2 flex items-center">
+                  🌐 شبكة USDT
+                </label>
+                <select
+                  value={withdrawNetwork}
+                  onChange={(e) => setWithdrawNetwork(e.target.value)}
+                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 text-lg"
+                  required
+                  data-testid="admin-withdraw-network-select"
+                >
+                  <option value="TRC20">TRC20 (Tron) - رسوم منخفضة ⚡</option>
+                  <option value="ERC20">ERC20 (Ethereum)</option>
+                  <option value="BEP20">BEP20 (BSC - Binance Smart Chain)</option>
+                  <option value="POLYGON">Polygon (MATIC)</option>
+                </select>
+                <p className="text-xs text-green-600 mt-2 font-semibold">
+                  💡 ننصح باستخدام TRC20 - رسوم منخفضة وسرعة عالية
+                </p>
+              </div>
+
+              <div className="mb-5">
+                <label className="block text-gray-700 font-bold mb-2 flex items-center">
                   💵 المبلغ (USDT)
                 </label>
                 <input
