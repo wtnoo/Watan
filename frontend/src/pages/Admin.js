@@ -188,6 +188,10 @@ const Admin = () => {
               </div>
             )}
 
+            {activeTab === 'services' && (
+              <ManageServices />
+            )}
+
             {activeTab === 'orders' && (
               <div data-testid="admin-orders-content">
                 <h2 className="text-2xl font-bold mb-4">All Orders</h2>
