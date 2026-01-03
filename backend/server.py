@@ -74,6 +74,7 @@ class Service(BaseModel):
     price: float  # price per 1000
     min_quantity: int
     max_quantity: int
+    duration: Optional[str] = None  # "15min", "30min", "1hour", "2hours", "3hours" - للايف فقط
     active: bool = True
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
@@ -87,6 +88,7 @@ class ServiceCreate(BaseModel):
     price: float
     min_quantity: int
     max_quantity: int
+    duration: Optional[str] = None
     active: bool = True
 
 class Order(BaseModel):
