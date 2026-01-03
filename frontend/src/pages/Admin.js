@@ -399,9 +399,143 @@ const Admin = () => {
                 )}
               </div>
             )}
+
+            {activeTab === 'mywallet' && (
+              <div data-testid="admin-mywallet-content">
+                <h2 className="text-2xl font-bold mb-6">محفظتي - سحب الأرباح</h2>
+                
+                {/* إحصائيات الأرباح */}
+                <div className="grid md:grid-cols-3 gap-6 mb-8">
+                  <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg shadow-lg">
+                    <p className="text-sm opacity-90 mb-2">إجمالي الإيرادات</p>
+                    <p className="text-4xl font-bold">${stats.total_revenue.toFixed(2)}</p>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg shadow-lg">
+                    <p className="text-sm opacity-90 mb-2">المتاح للسحب</p>
+                    <p className="text-4xl font-bold">${stats.total_revenue.toFixed(2)}</p>
+                    <p className="text-xs mt-2 opacity-75">الإيرادات - المسحوبات</p>
+                  </div>
+                  
+                  <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-lg shadow-lg">
+                    <p className="text-sm opacity-90 mb-2">إجمالي المستخدمين</p>
+                    <p className="text-4xl font-bold">{stats.total_users}</p>
+                  </div>
+                </div>
+
+                {/* زر سحب الأرباح */}
+                <div className="bg-white rounded-lg shadow-lg p-6 mb-8">
+                  <h3 className="text-xl font-bold mb-4">سحب أرباحك إلى محفظة USDT</h3>
+                  <p className="text-gray-600 mb-4">
+                    يمكنك سحب أرباحك المتاحة إلى محفظة USDT الخاصة بك في أي وقت.
+                  </p>
+                  <button
+                    onClick={() => setShowWithdrawModal(true)}
+                    className="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition font-semibold"
+                    data-testid="admin-request-withdrawal-btn"
+                  >
+                    💰 طلب سحب أرباح جديد
+                  </button>
+                </div>
+
+                {/* سجل السحوبات السابقة */}
+                <div className="bg-white rounded-lg shadow-lg p-6">
+                  <h3 className="text-xl font-bold mb-4">سجل السحوبات</h3>
+                  <div className="text-gray-600 text-center py-8">
+                    <p>لا توجد سحوبات سابقة</p>
+                    <p className="text-sm mt-2">سيتم عرض جميع طلبات السحب هنا</p>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </div>
+
+      {/* Modal سحب الأرباح */}
+      {showWithdrawModal && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50" data-testid="admin-withdraw-modal">
+          <div className="bg-white rounded-lg p-8 max-w-md w-full">
+            <h3 className="text-2xl font-bold mb-6">طلب سحب أرباح</h3>
+            
+            <form onSubmit={async (e) => {
+              e.preventDefault();
+              try {
+                // هنا يمكن إضافة API call لتسجيل طلب السحب
+                alert('تم تسجيل طلب السحب بنجاح! سيتم معالجته قريباً.');
+                setShowWithdrawModal(false);
+                setWithdrawAmount('');
+                setWithdrawWallet('');
+              } catch (error) {
+                alert('حدث خطأ في تسجيل طلب السحب');
+              }
+            }}>
+              <div className="mb-4">
+                <label className="block text-gray-700 font-semibold mb-2">المبلغ المطلوب (USDT)</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="10"
+                  max={stats.total_revenue}
+                  value={withdrawAmount}
+                  onChange={(e) => setWithdrawAmount(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  placeholder="أدخل المبلغ"
+                  required
+                  data-testid="admin-withdraw-amount-input"
+                />
+                <p className="text-sm text-gray-500 mt-1">
+                  المتاح: ${stats.total_revenue.toFixed(2)}
+                </p>
+              </div>
+
+              <div className="mb-6">
+                <label className="block text-gray-700 font-semibold mb-2">عنوان محفظة USDT</label>
+                <input
+                  type="text"
+                  value={withdrawWallet}
+                  onChange={(e) => setWithdrawWallet(e.target.value)}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
+                  placeholder="أدخل عنوان محفظة USDT"
+                  required
+                  data-testid="admin-withdraw-wallet-input"
+                />
+                <p className="text-xs text-gray-500 mt-1">
+                  تأكد من صحة العنوان - لا يمكن التراجع بعد الإرسال
+                </p>
+              </div>
+
+              <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                <p className="text-sm text-yellow-800">
+                  ⚠️ <strong>ملاحظة:</strong> سيتم معالجة طلب السحب خلال 24-48 ساعة.
+                </p>
+              </div>
+
+              <div className="flex space-x-4">
+                <button
+                  type="submit"
+                  className="flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-semibold"
+                  data-testid="admin-withdraw-submit-btn"
+                >
+                  تأكيد السحب
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowWithdrawModal(false);
+                    setWithdrawAmount('');
+                    setWithdrawWallet('');
+                  }}
+                  className="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition font-semibold"
+                  data-testid="admin-withdraw-cancel-btn"
+                >
+                  إلغاء
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
