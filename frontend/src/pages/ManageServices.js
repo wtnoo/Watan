@@ -222,11 +222,11 @@ const ManageServices = () => {
                 <td className="px-4 py-2">
                   {service.active ? (
                     <span className="px-2 py-1 bg-green-100 text-green-800 rounded text-xs flex items-center w-fit">
-                      <FaCheck className="mr-1" /> Active
+                      <FaCheck className="mr-1" /> {t('active')}
                     </span>
                   ) : (
                     <span className="px-2 py-1 bg-red-100 text-red-800 rounded text-xs flex items-center w-fit">
-                      <FaTimes className="mr-1" /> Inactive
+                      <FaTimes className="mr-1" /> {t('inactive')}
                     </span>
                   )}
                 </td>
