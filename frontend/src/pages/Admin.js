@@ -17,6 +17,10 @@ const Admin = () => {
   const [activeTab, setActiveTab] = useState('stats');
   const [loading, setLoading] = useState(true);
   const [tabLoading, setTabLoading] = useState(false);
+  const [showWithdrawModal, setShowWithdrawModal] = useState(false);
+  const [withdrawAmount, setWithdrawAmount] = useState('');
+  const [withdrawWallet, setWithdrawWallet] = useState('');
+  const [adminWithdrawals, setAdminWithdrawals] = useState([]);
 
   useEffect(() => {
     if (user?.role !== 'admin') {
