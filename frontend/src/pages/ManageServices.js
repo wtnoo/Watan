@@ -145,47 +145,47 @@ const ManageServices = () => {
   });
 
   if (loading) {
-    return <div className="flex justify-center items-center h-screen" data-testid="loading-manage-services">Loading...</div>;
+    return <div className="flex justify-center items-center h-screen" data-testid="loading-manage-services">{t('loading')}</div>;
   }
 
   return (
     <div className="p-6" data-testid="manage-services-page">
       <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold" data-testid="manage-services-title">Manage Services</h2>
+        <h2 className="text-2xl font-bold" data-testid="manage-services-title">{t('manageServices')}</h2>
         <button
           onClick={() => handleOpenModal()}
           className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 flex items-center"
           data-testid="add-service-btn"
         >
-          <FaPlus className="mr-2" /> Add New Service
+          <FaPlus className="mr-2" /> {t('addNewService')}
         </button>
       </div>
 
       {/* Filters */}
       <div className="grid md:grid-cols-2 gap-4 mb-6 bg-white p-4 rounded shadow">
         <div>
-          <label className="block text-sm font-semibold mb-2">Filter by Platform:</label>
+          <label className="block text-sm font-semibold mb-2">{t('filterByPlatform')}:</label>
           <select
             value={filterPlatform}
             onChange={(e) => setFilterPlatform(e.target.value)}
             className="w-full px-4 py-2 border rounded"
             data-testid="filter-platform-select"
           >
-            <option value="all">All Platforms</option>
+            <option value="all">{t('allPlatforms')}</option>
             {platforms.map(p => (
               <option key={p} value={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</option>
             ))}
           </select>
         </div>
         <div>
-          <label className="block text-sm font-semibold mb-2">Filter by Service Type:</label>
+          <label className="block text-sm font-semibold mb-2">{t('filterByServiceType')}:</label>
           <select
             value={filterType}
             onChange={(e) => setFilterType(e.target.value)}
             className="w-full px-4 py-2 border rounded"
             data-testid="filter-type-select"
           >
-            <option value="all">All Types</option>
+            <option value="all">{t('allTypes')}</option>
             {serviceTypes.map(t => (
               <option key={t} value={t}>{t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</option>
             ))}
