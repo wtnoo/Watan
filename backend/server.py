@@ -55,7 +55,8 @@ class User(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     email: str
     name: str
-    balance: float = 0.0
+    balance: float = 0.0  # رصيد الشراء (لا يُسحب)
+    referral_balance: float = 0.0  # رصيد الإحالة (قابل للسحب)
     referral_code: str = Field(default_factory=lambda: ''.join(random.choices(string.ascii_uppercase + string.digits, k=8)))
     referred_by: Optional[str] = None
     role: str = "user"  # user or admin
