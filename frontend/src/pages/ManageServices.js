@@ -124,14 +124,14 @@ const ManageServices = () => {
   };
 
   const handleDelete = async (serviceId) => {
-    if (!window.confirm('Are you sure you want to delete this service?')) return;
+    if (!window.confirm(t('areYouSure'))) return;
     
     try {
       await axios.delete(
         `${API_URL}/services/${serviceId}`,
         { headers: { Authorization: `Bearer ${token}` } }
       );
-      alert('Service deleted successfully!');
+      alert(t('serviceDeleted'));
       fetchServices();
     } catch (error) {
       alert('Failed to delete service');
