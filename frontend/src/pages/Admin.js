@@ -23,7 +23,8 @@ const Admin = () => {
       navigate('/dashboard');
       return;
     }
-    fetchAdminData();
+    // فقط اجلب الإحصائيات في البداية
+    fetchStats();
   }, [user]);
 
   const fetchAdminData = async () => {
