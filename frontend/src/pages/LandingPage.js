@@ -1,12 +1,21 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 import { FaRocket, FaStar, FaShieldAlt, FaHeadset } from 'react-icons/fa';
 import { SiTiktok, SiInstagram, SiYoutube, SiFacebook, SiSnapchat } from 'react-icons/si';
 
 const LandingPage = () => {
   const navigate = useNavigate();
   const { t } = useLanguage();
+  const { user, loading } = useAuth();
+
+  // إذا كان المستخدم مسجل دخول، حوله للوحة الخدمات
+  useEffect(() => {
+    if (!loading && user) {
+      navigate('/services');
+    }
+  }, [user, loading, navigate]);
 
   return (
     <div className="min-h-screen" data-testid="landing-page">
