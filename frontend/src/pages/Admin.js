@@ -245,21 +245,21 @@ const Admin = () => {
             {activeTab === 'orders' && (
               <div data-testid="admin-orders-content">
                 {tabLoading ? (
-                  <div className="text-center py-12">Loading orders...</div>
+                  <div className="text-center py-12">{t('loadingOrders')}</div>
                 ) : (
                   <>
-                    <h2 className="text-2xl font-bold mb-4">All Orders</h2>
+                    <h2 className="text-2xl font-bold mb-4">{t('allOrders')}</h2>
                     <div className="overflow-x-auto">
                       <table className="w-full">
                         <thead className="bg-gray-100">
                           <tr>
-                            <th className="px-4 py-2 text-left">Order ID</th>
-                            <th className="px-4 py-2 text-left">User</th>
-                            <th className="px-4 py-2 text-left">Service</th>
-                            <th className="px-4 py-2 text-left">Quantity</th>
-                            <th className="px-4 py-2 text-left">Price</th>
-                            <th className="px-4 py-2 text-left">Status</th>
-                            <th className="px-4 py-2 text-left">Action</th>
+                            <th className="px-4 py-2 text-left">{t('orderId')}</th>
+                            <th className="px-4 py-2 text-left">{t('user')}</th>
+                            <th className="px-4 py-2 text-left">{t('service')}</th>
+                            <th className="px-4 py-2 text-left">{t('quantity')}</th>
+                            <th className="px-4 py-2 text-left">{t('price')}</th>
+                            <th className="px-4 py-2 text-left">{t('status')}</th>
+                            <th className="px-4 py-2 text-left">{t('actions')}</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -277,7 +277,7 @@ const Admin = () => {
                                   order.status === 'processing' ? 'bg-blue-100 text-blue-800' :
                                   'bg-red-100 text-red-800'
                                 }`}>
-                                  {order.status}
+                                  {t(order.status)}
                                 </span>
                               </td>
                               <td className="px-4 py-2">
@@ -288,10 +288,10 @@ const Admin = () => {
                                     defaultValue=""
                                     data-testid={`admin-order-status-${order.id}`}
                                   >
-                                    <option value="" disabled>Change Status</option>
-                                    <option value="processing">Processing</option>
-                                    <option value="completed">Completed</option>
-                                    <option value="cancelled">Cancelled</option>
+                                    <option value="" disabled>{t('changeStatus')}</option>
+                                    <option value="processing">{t('processing')}</option>
+                                    <option value="completed">{t('completed')}</option>
+                                    <option value="cancelled">{t('cancelled')}</option>
                                   </select>
                                 )}
                               </td>
@@ -308,20 +308,20 @@ const Admin = () => {
             {activeTab === 'users' && (
               <div data-testid="admin-users-content">
                 {tabLoading ? (
-                  <div className="text-center py-12">Loading users...</div>
+                  <div className="text-center py-12">{t('loadingUsers')}</div>
                 ) : (
                   <>
-                    <h2 className="text-2xl font-bold mb-4">All Users</h2>
+                    <h2 className="text-2xl font-bold mb-4">{t('allUsers')}</h2>
                     <div className="overflow-x-auto">
                       <table className="w-full">
                         <thead className="bg-gray-100">
                           <tr>
-                            <th className="px-4 py-2 text-left">Name</th>
-                            <th className="px-4 py-2 text-left">Email</th>
-                            <th className="px-4 py-2 text-left">Balance</th>
-                            <th className="px-4 py-2 text-left">Referral Code</th>
+                            <th className="px-4 py-2 text-left">{t('name')}</th>
+                            <th className="px-4 py-2 text-left">{t('email')}</th>
+                            <th className="px-4 py-2 text-left">{t('balance')}</th>
+                            <th className="px-4 py-2 text-left">{t('referralCode')}</th>
                             <th className="px-4 py-2 text-left">Role</th>
-                            <th className="px-4 py-2 text-left">Joined</th>
+                            <th className="px-4 py-2 text-left">{t('joined')}</th>
                           </tr>
                         </thead>
                         <tbody>
