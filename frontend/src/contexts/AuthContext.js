@@ -24,11 +24,15 @@ export const AuthProvider = ({ children }) => {
         headers: { Authorization: `Bearer ${token}` }
       });
       setUser(response.data);
+      setLoading(false);
     } catch (error) {
       console.error('Failed to fetch user:', error);
-      logout();
-    } finally {
-      setLoading(false);
+      // Only logout if token is actually invalid
+      if (error.response?.status === 401) {
+        logout();
+      } else {
+        setLoading(false);
+      }
     }
   };
 
