@@ -403,101 +403,32 @@ const Admin = () => {
 
             {activeTab === 'mywallet' && (
               <div data-testid="admin-mywallet-content">
-                <h2 className="text-2xl font-bold mb-6">💰 محفظتي - سحب الأرباح</h2>
+                <h2 className="text-2xl font-bold mb-6">💰 محفظة المطور - سحب الأرباح</h2>
                 
-                {/* إحصائيات الأرباح */}
-                <div className="grid md:grid-cols-3 gap-6 mb-8">
+                {/* إحصائيات بسيطة */}
+                <div className="grid md:grid-cols-2 gap-6 mb-6">
                   <div className="bg-gradient-to-r from-green-500 to-green-600 text-white p-6 rounded-lg shadow-lg">
                     <p className="text-sm opacity-90 mb-2">💵 إجمالي الإيرادات</p>
                     <p className="text-4xl font-bold">${stats.total_revenue.toFixed(2)}</p>
-                    <p className="text-xs mt-2 opacity-75">من جميع الطلبات المكتملة</p>
                   </div>
                   
                   <div className="bg-gradient-to-r from-blue-500 to-blue-600 text-white p-6 rounded-lg shadow-lg">
-                    <p className="text-sm opacity-90 mb-2">✅ المتاح للسحب الآن</p>
-                    <p className="text-4xl font-bold">${stats.total_revenue.toFixed(2)}</p>
-                    <p className="text-xs mt-2 opacity-75">جاهز للسحب الفوري</p>
-                  </div>
-                  
-                  <div className="bg-gradient-to-r from-purple-500 to-purple-600 text-white p-6 rounded-lg shadow-lg">
-                    <p className="text-sm opacity-90 mb-2">👥 إجمالي المستخدمين</p>
+                    <p className="text-sm opacity-90 mb-2">👥 المستخدمين</p>
                     <p className="text-4xl font-bold">{stats.total_users}</p>
-                    <p className="text-xs mt-2 opacity-75">{stats.total_orders} طلب مكتمل</p>
                   </div>
                 </div>
 
-                {/* زر سحب سريع */}
-                <div className="bg-gradient-to-r from-green-50 to-blue-50 border-2 border-green-500 rounded-lg shadow-lg p-8 mb-8">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-2xl font-bold text-gray-800 mb-2">🚀 سحب فوري إلى USDT</h3>
-                      <p className="text-gray-600 mb-2">
-                        اسحب أرباحك بشكل فوري ومباشر إلى محفظتك
-                      </p>
-                      <div className="flex items-center space-x-2 text-green-600 font-semibold">
-                        <span className="text-2xl">⚡</span>
-                        <span>سحب سريع - بدون انتظار - مباشر</span>
-                      </div>
-                    </div>
-                    <button
-                      onClick={() => setShowWithdrawModal(true)}
-                      className="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-lg hover:from-green-600 hover:to-green-700 transition font-bold text-lg shadow-lg transform hover:scale-105"
-                      data-testid="admin-quick-withdraw-btn"
-                    >
-                      💰 سحب فوري
-                    </button>
-                  </div>
-                </div>
-
-                {/* معلومات إضافية */}
-                <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white rounded-lg shadow-lg p-6">
-                    <h4 className="font-bold text-lg mb-3 flex items-center">
-                      <span className="text-2xl mr-2">⚡</span>
-                      مميزات السحب الفوري
-                    </h4>
-                    <ul className="space-y-2 text-gray-700">
-                      <li className="flex items-center">
-                        <span className="text-green-500 mr-2">✓</span>
-                        سحب مباشر بدون انتظار
-                      </li>
-                      <li className="flex items-center">
-                        <span className="text-green-500 mr-2">✓</span>
-                        يصل خلال دقائق
-                      </li>
-                      <li className="flex items-center">
-                        <span className="text-green-500 mr-2">✓</span>
-                        بدون حد أدنى للسحب
-                      </li>
-                      <li className="flex items-center">
-                        <span className="text-green-500 mr-2">✓</span>
-                        رسوم منخفضة جداً
-                      </li>
-                    </ul>
-                  </div>
-
-                  <div className="bg-white rounded-lg shadow-lg p-6">
-                    <h4 className="font-bold text-lg mb-3 flex items-center">
-                      <span className="text-2xl mr-2">📊</span>
-                      إحصائيات سريعة
-                    </h4>
-                    <div className="space-y-3">
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600">إجمالي الطلبات:</span>
-                        <span className="font-bold text-blue-600">{stats.total_orders}</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600">المستخدمين النشطين:</span>
-                        <span className="font-bold text-purple-600">{stats.total_users}</span>
-                      </div>
-                      <div className="flex justify-between items-center">
-                        <span className="text-gray-600">متوسط الطلب:</span>
-                        <span className="font-bold text-green-600">
-                          ${stats.total_orders > 0 ? (stats.total_revenue / stats.total_orders).toFixed(2) : '0.00'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
+                {/* زر سحب فوري */}
+                <div className="bg-white border-2 border-green-500 rounded-lg shadow-lg p-6">
+                  <h3 className="text-2xl font-bold text-gray-800 mb-3">🚀 سحب فوري إلى USDT</h3>
+                  <p className="text-gray-600 mb-4">اسحب أرباحك بشكل فوري إلى محفظتك (5-10 دقائق)</p>
+                  <button
+                    onClick={() => setShowWithdrawModal(true)}
+                    className="bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-lg hover:from-green-600 hover:to-green-700 transition font-bold text-lg shadow-lg"
+                    data-testid="admin-quick-withdraw-btn"
+                  >
+                    💰 سحب أرباحي الآن
+                  </button>
                 </div>
               </div>
             )}
