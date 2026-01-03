@@ -21,7 +21,7 @@ const Navbar = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <Link to="/" className="text-2xl font-bold" data-testid="logo-link">
-            مشهور ميديا
+            {t('platformName')}
           </Link>
 
           {/* Desktop Menu */}
