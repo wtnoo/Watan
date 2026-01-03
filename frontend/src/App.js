@@ -71,6 +71,14 @@ function AppContent() {
               </ProtectedRoute>
             } 
           />
+          <Route 
+            path="/admin/services" 
+            element={
+              <ProtectedRoute>
+                <ManageServices />
+              </ProtectedRoute>
+            } 
+          />
         </Routes>
       </BrowserRouter>
     </div>
