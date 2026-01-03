@@ -215,16 +215,29 @@ const Admin = () => {
             {activeTab === 'services' && (
               <div data-testid="admin-services-content">
                 <h2 className="text-2xl font-bold mb-4">Manage Services</h2>
-                <p className="text-gray-600 mb-4">
-                  Go to <a href="/services" className="text-blue-600 hover:underline">/services</a> page to view all services.
-                </p>
-                <div className="bg-blue-50 border border-blue-200 rounded p-4">
-                  <p className="text-sm">
-                    <strong>Note:</strong> You can add/edit/delete services via the Backend API directly or create a dedicated service management page.
+                <div className="bg-white rounded shadow p-6">
+                  <p className="text-gray-600 mb-4">
+                    Click the button below to manage all services (add, edit, delete).
                   </p>
-                  <p className="text-sm mt-2">
-                    Current services: <strong>96 services</strong> across 6 platforms (TikTok, Instagram, YouTube, Facebook, Twitter, Snapchat)
-                  </p>
+                  <button
+                    onClick={() => navigate('/admin/services')}
+                    className="bg-blue-600 text-white px-6 py-3 rounded hover:bg-blue-700 transition"
+                  >
+                    Go to Service Management
+                  </button>
+                  <div className="mt-6 bg-blue-50 border border-blue-200 rounded p-4">
+                    <p className="text-sm">
+                      <strong>Current services:</strong> 96 services across 6 platforms
+                    </p>
+                    <ul className="text-sm mt-2 space-y-1">
+                      <li>• TikTok (16 services)</li>
+                      <li>• Instagram (16 services)</li>
+                      <li>• YouTube (16 services)</li>
+                      <li>• Facebook (16 services)</li>
+                      <li>• Twitter (16 services)</li>
+                      <li>• Snapchat (16 services)</li>
+                    </ul>
+                  </div>
                 </div>
               </div>
             )}
